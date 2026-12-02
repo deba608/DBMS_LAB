@@ -52,6 +52,7 @@ The original assignment sheet uses Oracle types. All solutions are converted to 
 DBMS/
 ├── README.md
 ├── Assignment_1/
+│   ├── Assignment_1_all.sql
 │   ├── Q1/
 │   │   ├── Q1_create_tables.sql
 │   │   └── Q1_expected_output.txt
@@ -63,30 +64,35 @@ DBMS/
 │       └── Q3_expected_output.txt
 ├── Assignment_2/
 │   ├── Assignment_2_queries.sql
-│   └── Assignment_2_expected_output.txt
+│   ├── Assignment_2_expected_output.txt
+│   └── questions/ (Q01.sql – Q14.sql)
 ├── Assignment_3/
+│   ├── Assignment_3_all.sql
 │   ├── Assignment_3_schema_and_data.sql
 │   ├── Assignment_3_queries.sql
-│   └── Assignment_3_expected_output.txt
+│   ├── Assignment_3_expected_output.txt
+│   └── questions/ (Q01.sql – Q20.sql)
 ├── Assignment_4/
 │   ├── Assignment_4_ddl.sql
-│   └── Assignment_4_expected_output.txt
+│   ├── Assignment_4_expected_output.txt
+│   └── questions/ (Q01.sql – Q11.sql)
 └── Assignment_5/
     ├── Assignment_5_dml.sql
-    └── Assignment_5_expected_output.txt
+    ├── Assignment_5_expected_output.txt
+    └── questions/ (Q01.sql – Q10.sql)
 ```
 
 ---
 
 ## Assignments
 
-| # | Focus | SQL | Expected Output |
-| :---: | :--- | :--- | :--- |
-| **1** | Table creation, inserts, basic `SELECT` | [Q1](Assignment_1/Q1/Q1_create_tables.sql) · [Q2](Assignment_1/Q2/Q2_insert_data.sql) · [Q3](Assignment_1/Q3/Q3_queries.sql) | [Q1](Assignment_1/Q1/Q1_expected_output.txt) · [Q2](Assignment_1/Q2/Q2_expected_output.txt) · [Q3](Assignment_1/Q3/Q3_expected_output.txt) |
-| **2** | Hardware store queries, joins, aggregates | [Queries](Assignment_2/Assignment_2_queries.sql) | [Output](Assignment_2/Assignment_2_expected_output.txt) |
-| **3** | Employee–project relational queries and updates | [Schema & Data](Assignment_3/Assignment_3_schema_and_data.sql) · [Queries](Assignment_3/Assignment_3_queries.sql) | [Output](Assignment_3/Assignment_3_expected_output.txt) |
-| **4** | DDL: `ALTER`, `DROP`, CTAS, constraint errors | [DDL](Assignment_4/Assignment_4_ddl.sql) | [Output](Assignment_4/Assignment_4_expected_output.txt) |
-| **5** | DML: `INSERT`, `UPDATE`, `DELETE` | [DML](Assignment_5/Assignment_5_dml.sql) | [Output](Assignment_5/Assignment_5_expected_output.txt) |
+| # | Focus | Merged SQL | Question-wise | Expected Output |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | Table creation, inserts, basic `SELECT` | [All](Assignment_1/Assignment_1_all.sql) | [Q1](Assignment_1/Q1/Q1_create_tables.sql) · [Q2](Assignment_1/Q2/Q2_insert_data.sql) · [Q3](Assignment_1/Q3/Q3_queries.sql) | [Q1](Assignment_1/Q1/Q1_expected_output.txt) · [Q2](Assignment_1/Q2/Q2_expected_output.txt) · [Q3](Assignment_1/Q3/Q3_expected_output.txt) |
+| **2** | Hardware store queries, joins, aggregates | [All](Assignment_2/Assignment_2_queries.sql) | [Q01–Q14](Assignment_2/questions) | [Output](Assignment_2/Assignment_2_expected_output.txt) |
+| **3** | Employee–project relational queries and updates | [All](Assignment_3/Assignment_3_all.sql) | [Q01–Q20](Assignment_3/questions) | [Output](Assignment_3/Assignment_3_expected_output.txt) |
+| **4** | DDL: `ALTER`, `DROP`, CTAS, constraint errors | [All](Assignment_4/Assignment_4_ddl.sql) | [Q01–Q11](Assignment_4/questions) | [Output](Assignment_4/Assignment_4_expected_output.txt) |
+| **5** | DML: `INSERT`, `UPDATE`, `DELETE` | [All](Assignment_5/Assignment_5_dml.sql) | [Q01–Q10](Assignment_5/questions) | [Output](Assignment_5/Assignment_5_expected_output.txt) |
 
 ---
 
@@ -125,32 +131,29 @@ sudo mysql
 
 > On a college Linux lab machine where you have a MySQL username/password, use `mysql -u <your-user> -p` instead of `sudo mysql`.
 
-3. Select your database inside `mysql>`, then load any assignment using a relative path with `SOURCE`:
+3. Load any merged assignment or individual question file using `SOURCE` (each script creates/selects its `assignment*_db` automatically):
 
 ```sql
-USE <your_database>;
-SOURCE Assignment_1/Q1/Q1_create_tables.sql;
+SOURCE Assignment_1/Assignment_1_all.sql;
 ```
 
 > Or pass the full path from anywhere (for example, on WSL):
 > ```sql
-> SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
+> SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Assignment_1_all.sql;
 > ```
 
 ---
 
 ## Run by Assignment
 
-Make sure you launched `mysql` from the `DBMS` repository root and selected your database (`USE <your_database>;`).
+Make sure you launched `mysql` from the `DBMS` repository root.
 
 ### Assignment 1 — Tables, Inserts, Queries
 
-Run in this order:
+Run the merged file (or run `Q1`, `Q2`, `Q3` separately):
 
 ```sql
-SOURCE Assignment_1/Q1/Q1_create_tables.sql;
-SOURCE Assignment_1/Q2/Q2_insert_data.sql;
-SOURCE Assignment_1/Q3/Q3_queries.sql;
+SOURCE Assignment_1/Assignment_1_all.sql;
 ```
 
 Expected rows:
@@ -172,8 +175,7 @@ SOURCE Assignment_2/Assignment_2_queries.sql;
 ### Assignment 3 — Employee–Project Database
 
 ```sql
-SOURCE Assignment_3/Assignment_3_schema_and_data.sql;
-SOURCE Assignment_3/Assignment_3_queries.sql;
+SOURCE Assignment_3/Assignment_3_all.sql;
 ```
 
 ### Assignment 4 — DDL and Constraint Errors
@@ -181,15 +183,15 @@ SOURCE Assignment_3/Assignment_3_queries.sql;
 Assignment 4 intentionally triggers some errors for analysis. Run from bash (inside the `DBMS` folder) with `-f` so MySQL prints each error and continues:
 
 ```bash
-sudo mysql -f -t <your_database> < Assignment_4/Assignment_4_ddl.sql
+sudo mysql -f -t < Assignment_4/Assignment_4_ddl.sql
 ```
 
 ### Assignment 5 — DML on Assignment 3 Tables
 
-Assignment 5 modifies the Assignment 3 tables. Drop and reload Assignment 3 tables first for clean initial data:
+Assignment 5 modifies `assignment3_db`. Reload Assignment 3 schema & data first for clean initial data:
 
 ```sql
-DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
+DROP DATABASE IF EXISTS assignment3_db;
 SOURCE Assignment_3/Assignment_3_schema_and_data.sql;
 SOURCE Assignment_5/Assignment_5_dml.sql;
 ```
