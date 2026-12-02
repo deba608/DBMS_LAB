@@ -1,0 +1,36 @@
+Assignment 1 - Q2: Guide & Expected Output
+==========================================
+
+Question:
+  Q.2 Insert the following data into their respective tables:
+    A) Data for CLIENT_MASTER table
+    B) Data for PRODUCT_MASTER table
+    C) Data for SALESMAN_MASTER table
+
+How to Run (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------
+(Run Q1 first if not already done.)
+
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Paste inside mysql>:
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql;
+USE assignment1_db;
+SELECT COUNT(*) AS clients  FROM Client_Master;
+SELECT COUNT(*) AS products FROM Product_Master;
+SELECT COUNT(*) AS salesmen FROM Salesman_Master;
+SELECT * FROM Client_Master;
+SELECT * FROM Product_Master;
+SELECT * FROM Salesman_Master;
+EXIT;
+
+Expected Row Counts:
+--------------------
+  clients  : 6
+  products : 9
+  salesmen : 4
+
+Notes:
+  - Uses INSERT IGNORE INTO so re-running Q2 will not fail on duplicate keys.
+  - Address1 and Address2 in Client_Master are NULL because the question table did not provide them.

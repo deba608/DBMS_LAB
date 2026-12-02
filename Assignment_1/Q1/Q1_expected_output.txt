@@ -1,0 +1,39 @@
+Assignment 1 - Q1: Guide & Expected Output
+==========================================
+
+Question:
+  Q.1 Create the tables described below:
+    1) Client_Master
+    2) Product_Master
+    3) Salesman_Master
+
+How to Run (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Paste inside mysql>:
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
+USE assignment1_db;
+SHOW TABLES;
+DESCRIBE Client_Master;
+DESCRIBE Product_Master;
+DESCRIBE Salesman_Master;
+EXIT;
+
+(If MySQL service is not running yet, run: sudo service mysql start)
+
+Expected Output (SHOW TABLES;):
+-------------------------------
+  +--------------------------+
+  | Tables_in_assignment1_db |
+  +--------------------------+
+  | Client_Master            |
+  | Product_Master           |
+  | Salesman_Master          |
+  +--------------------------+
+
+Notes:
+  - Q1 only creates the database and table schemas (no rows inserted yet).
+  - Re-running Q1 is safe because it uses IF NOT EXISTS.
+  - To reset everything from scratch: DROP DATABASE IF EXISTS assignment1_db;

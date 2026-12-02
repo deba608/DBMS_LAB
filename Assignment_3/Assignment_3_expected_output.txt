@@ -1,0 +1,47 @@
+Assignment 3: Guide & Expected Output
+=====================================
+
+How to Run (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Load schema and data (paste inside mysql>):
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_schema_and_data.sql;
+
+Step 3 - Verify row counts (paste inside mysql>):
+USE assignment3_db;
+SELECT COUNT(*) AS departments FROM DEPARTMENT;
+SELECT COUNT(*) AS employees   FROM EMPLOYEE;
+SELECT COUNT(*) AS projects    FROM PROJECT;
+SELECT COUNT(*) AS emp_proj    FROM EMPLOYEE_PROJECT;
+SELECT COUNT(*) AS dependents  FROM DEPENDENT;
+
+Step 4 - Run all 20 queries (paste inside mysql>):
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_queries.sql;
+EXIT;
+
+Expected Row Counts (after Step 2):
+-----------------------------------
+  departments : 4
+  employees   : 12
+  projects    : 6
+  emp_proj    : 20
+  dependents  : 13
+
+Key Expected Results (Step 4):
+------------------------------
+  Q1  : S.K. Souri (16000), R. K Pati (27000), A. Nanda (50000) (+ D. K. Mallick 12000 first)
+  Q2  : A. Nanda
+  Q5  : A. Bag (2), B.P. Nag (2)
+  Q6  : D. K. Mallick, A. Bag, S.K. Souri, R.K. Jadon, K.K Till
+  Q10 : K.K Till
+  Q13 : S.K. Souri, B.P. Nag
+  Q14 : A. Bag, D.J. Das
+  Q15 : D. K. Mallick (D01), S.K. Souri (D01), D.J. Das (D02)
+  Q19 : Updates Department D02 (Design) Location to 'South Block'
+  Q20 : Increases Basic by 200 for R.K. Jadon (Jr. Manager under HOD B.P. Nag)
+
+To Reset (before re-running Assignment 3 or Assignment 5):
+----------------------------------------------------------
+DROP DATABASE IF EXISTS assignment3_db;

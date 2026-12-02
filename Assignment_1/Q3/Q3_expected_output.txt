@@ -1,0 +1,56 @@
+Assignment 1 - Q3: Guide & Expected Output
+==========================================
+
+How to Run (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------
+(Run Q1 and Q2 first if not already done.)
+
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Paste inside mysql>:
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
+EXIT;
+
+Expected Output (Question-wise):
+--------------------------------
+
+a) Find out the names of all the clients.
+   Rashmi Dash
+   Surya Nanda
+   Golu Acharya
+   Mukesh Sharma
+   Bhawani Bansal
+   Kamal Thaty
+
+b) Retrieve the entire contents of the Client_Master table.
+   6 rows (Address1 and Address2 are NULL because the source table did not provide them).
+
+c) Retrieve the list of names, city and the state of all the clients.
+   Rashmi Dash     Sundargarh    Odisha
+   Surya Nanda     Sambalpur     Odisha
+   Golu Acharya    Rourkela      Odisha
+   Mukesh Sharma   Bhubaneswar   Odisha
+   Bhawani Bansal  Cuttack       Odisha
+   Kamal Thaty     Bolangir      Odisha
+
+d) List the various products available from the Product_Master table.
+   P00001  T-Shirts       Piece  350.00
+   P0345   Shirts         Piece  500.00
+   P06754  Cotton Jeans   Piece  600.00
+   P07865  Jeans          Piece  750.00
+   P07868  Trousers       Piece  850.00
+   P07885  Pull Overs     Piece  700.00
+   P07965  Denim Shirts   Piece  350.00
+   P07975  Lycra Tops     Piece  300.00
+   P08865  Skirts         Piece  450.00
+
+e) List all the clients who are located in SBP.
+   WHERE City = 'SBP'       -> Empty set (0 rows)
+   WHERE City = 'Sambalpur' -> C00002 | Surya Nanda | Sambalpur | 780001 | Odisha | 0.00
+
+f) Find the names of salesmen who have a salary equals or more than Rs.3000.
+   Aman
+   Omkar
+   Raj
+   Ashish

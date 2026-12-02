@@ -1,0 +1,21 @@
+Assignment 2: Guide & Expected Output
+=====================================
+
+How to Run (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Paste inside mysql>:
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_2/Assignment_2_queries.sql;
+EXIT;
+
+Notes:
+------
+- The script creates assignment2_db and the 4 tables (Product, Pc, Laptop, Printer)
+  using CREATE TABLE IF NOT EXISTS, then runs all 14 queries.
+- Since Assignment 2 in the lab manual does not provide sample rows, the queries
+  will return Empty set (0 rows) until you INSERT sample data into Product, Pc,
+  Laptop, and Printer.
+- To reset:
+  DROP DATABASE IF EXISTS assignment2_db;

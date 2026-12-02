@@ -1,0 +1,91 @@
+-- Assignment 5 - DML (INSERT, UPDATE, DELETE) (MySQL 8.x syntax)
+-- Uses schema and data from Assignment 3 (assignment3_db).
+
+USE assignment3_db;
+
+-- 1. Change the boss of "R. K. Pati" from "A. Nanda" to "D.K. Mahallik" ('D. K. Mallick').
+UPDATE EMPLOYEE
+SET BossID = (SELECT EmpID FROM (SELECT EmpID FROM EMPLOYEE WHERE EName = 'D. K. Mallick') AS t)
+WHERE EName = 'R. K Pati';
+
+-- 2. Update the basic salary of all employees of "Design" department by raising it by 10%.
+UPDATE EMPLOYEE
+SET Basic = Basic * 1.10
+WHERE DeptID = (SELECT DeptID FROM DEPARTMENT WHERE DeptName = 'Design');
+
+-- 3. Update the basic salary of the boss of the company by 15%.
+UPDATE EMPLOYEE
+SET Basic = Basic * 1.15
+WHERE BossID IS NULL OR BossID = '---';
+
+-- 4. Update the basic salary raised by 4% for all employees who work in "Project 1".
+UPDATE EMPLOYEE
+SET Basic = Basic * 1.04
+WHERE EmpID IN (
+  SELECT ep.EmpID
+  FROM EMPLOYEE_PROJECT ep
+  JOIN PROJECT p ON ep.ProjID = p.ProjID
+  WHERE p.ProjName = 'Project 1'
+);
+
+-- 5. Update "Project 6" and add "A. Bag" and "K.K.Till".
+UPDATE PROJECT
+SET FundingAgency = 'B.K.Traders',
+    Status        = 'Running',
+    DateOfStart   = '2014-10-10'
+WHERE ProjName = 'Project 6';
+
+INSERT INTO EMPLOYEE_PROJECT (EmpID, ProjID, DateOfJoin)
+SELECT e.EmpID, p.ProjID, p.DateOfStart
+FROM EMPLOYEE e, PROJECT p
+WHERE e.EName = 'A. Bag' AND p.ProjName = 'Project 6';
+
+INSERT INTO EMPLOYEE_PROJECT (EmpID, ProjID, DateOfJoin)
+SELECT e.EmpID, p.ProjID, '2014-12-12'
+FROM EMPLOYEE e, PROJECT p
+WHERE e.EName = 'K.K Till' AND p.ProjName = 'Project 6';
+
+-- 6. Update/Add dependent information of "K.K. Till".
+INSERT INTO DEPENDENT (DepID, EmpID, DepName, Relation, PhoneNo)
+VALUES
+  ('DEP01', 'E012', 'J. K. Till', 'BROTHER', '9861020380'),
+  ('DEP02', 'E012', 'N.M. Till',  'MOTHER',  NULL);
+
+-- 7. Remove all related people from the project whose status is "Complete" / "Completed".
+DELETE FROM EMPLOYEE_PROJECT
+WHERE ProjID IN (
+  SELECT ProjID FROM PROJECT WHERE Status IN ('Complete', 'Completed')
+);
+
+-- 8. Open new department "Sales" at "North Block", shift "B.P.Nag" as HOD, and add two personnel + dependents.
+-- Error note: Phone numbers '93398250013' / '93398250014' are 11 digits; if PhoneNo is CHAR(10)/VARCHAR(10), MySQL raises "Data too long".
+INSERT INTO DEPARTMENT (DeptID, DeptName, Location, HOD)
+VALUES ('D05', 'Sales', 'North Block', 'E006');
+
+UPDATE EMPLOYEE SET DeptID = 'D05' WHERE EmpID = 'E006';
+
+INSERT INTO EMPLOYEE (EmpID, EName, BossID, DeptID, Basic, GradePay, Specialization, PhoneNo)
+VALUES
+  ('E013', 'P. Shyam', 'E006', 'D05', 20000, 11000, 'Sales executive',   '93398250013'),
+  ('E014', 'S. Reddy', 'E006', 'D05', 15000, 10000, 'Executive officer', '93398250014');
+
+INSERT INTO DEPENDENT (DepID, EmpID, DepName, Relation, PhoneNo)
+VALUES
+  ('DEP01', 'E013', 'P. Kamala', 'WIFE',   '9861088766'),
+  ('DEP01', 'E014', 'S. Reddy',  'FATHER', '9431055666'),
+  ('DEP02', 'E014', 'S. Reddy',  'MOTHER', '9431055777');
+
+-- 9. Add extra 10% to Basic and 30% to GradePay of Finance Officer.
+UPDATE EMPLOYEE
+SET Basic    = Basic * 1.10,
+    GradePay = GradePay * 1.30
+WHERE Specialization = 'Finance Offcr.';
+
+-- 10. Increase Basic of Manager specialization by 5%, decrease Officer specialization by 2%.
+UPDATE EMPLOYEE
+SET Basic = Basic * 1.05
+WHERE Specialization LIKE '%Manager%';
+
+UPDATE EMPLOYEE
+SET Basic = Basic * 0.98
+WHERE Specialization LIKE '%Officer%' OR Specialization LIKE '%Offcr.%';

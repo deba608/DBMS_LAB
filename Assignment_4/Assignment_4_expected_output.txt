@@ -1,0 +1,42 @@
+Assignment 4: Guide & Expected Error Analysis
+=============================================
+
+Important:
+----------
+Assignment 4 intentionally includes DDL statements that produce constraint errors
+(Q6, Q7, Q9) so you can observe and analyze them.
+Use the --force (-f) flag if running the whole file at once, OR paste statements
+one-by-one inside mysql> to inspect each message.
+
+Option A - Run entire file with --force (Copy-Paste in Linux / WSL Terminal):
+-----------------------------------------------------------------------------
+sudo mysql -f -t < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql
+
+Option B - Interactive in mysql> (Copy-Paste in Linux / WSL Terminal):
+----------------------------------------------------------------------
+Step 1 - Open MySQL:
+sudo mysql
+
+Step 2 - Paste inside mysql>:
+SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql;
+EXIT;
+
+Expected Behavior & Error Analysis:
+-----------------------------------
+  Q1  : Creates assignment4_db and 6 tables (DEPARTMENT, EMPLOYEE, DEPENDENT,
+        PROJECT, WORKS_ON, DEPARTMENT_LOCATION).
+  Q2  : Drops Sex and Bdate from DEPENDENT.
+  Q3  : Adds Dlocation to DEPARTMENT and drops DEPARTMENT_LOCATION.
+  Q4  : Adds Mobile_number DECIMAL(10,0) NOT NULL to EMPLOYEE.
+        (Succeeds on empty table; fails if rows already exist without DEFAULT.)
+  Q5  : Creates DEPARTMENT_MANAGER, renames Name -> Mgr_Name, adds NOT NULL & FK.
+  Q6  : ERROR 3780 (HY000) - Cannot change EMPLOYEE.SSN from DECIMAL(8,0) to
+        DECIMAL(6,0) because DEPENDENT.Essn and WORKS_ON.Essn reference it.
+  Q7  : ERROR 3780 (HY000) - Cannot change DEPARTMENT.Dnumber from DECIMAL(6,0)
+        to DECIMAL(7,0) because EMPLOYEE.Dno, PROJECT.Dnum, and
+        DEPARTMENT_MANAGER.Dnumber reference it.
+  Q8  : Drops FK fk_dm_dept from DEPARTMENT_MANAGER.
+  Q9  : ERROR 1553 (HY000) - Cannot drop PRIMARY KEY of DEPARTMENT while
+        EMPLOYEE.Dno and PROJECT.Dnum still reference it.
+  Q10 : Inserts 1 row into DEPARTMENT and 1 row into EMPLOYEE.
+  Q11 : Drops assignment4_db.
