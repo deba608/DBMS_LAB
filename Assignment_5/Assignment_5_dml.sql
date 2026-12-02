@@ -1,9 +1,9 @@
--- Assignment 5 - DML (INSERT, UPDATE, DELETE) (MySQL 8.x syntax)
--- Uses schema and data from Assignment 3 (assignment3_db).
-
-USE assignment3_db;
+-- Assignment 5 - Basic DML (INSERT, UPDATE, DELETE)
+-- Prerequisite: Run Assignment_3_schema_and_data.sql first.
 
 -- 1. Change the boss of "R. K. Pati" from "A. Nanda" to "D.K. Mahallik" ('D. K. Mallick').
+-- Note: MySQL does not allow selecting directly from EMPLOYEE inside UPDATE EMPLOYEE.
+-- Wrapping the subquery in a temporary derived table (AS t) works in all MySQL versions.
 UPDATE EMPLOYEE
 SET BossID = (SELECT EmpID FROM (SELECT EmpID FROM EMPLOYEE WHERE EName = 'D. K. Mallick') AS t)
 WHERE EName = 'R. K Pati';
@@ -45,7 +45,7 @@ SELECT e.EmpID, p.ProjID, '2014-12-12'
 FROM EMPLOYEE e, PROJECT p
 WHERE e.EName = 'K.K Till' AND p.ProjName = 'Project 6';
 
--- 6. Update/Add dependent information of "K.K. Till".
+-- 6. Add dependent information of "K.K. Till" (using INSERT since E012 has no existing dependents).
 INSERT INTO DEPENDENT (DepID, EmpID, DepName, Relation, PhoneNo)
 VALUES
   ('DEP01', 'E012', 'J. K. Till', 'BROTHER', '9861020380'),
@@ -58,7 +58,7 @@ WHERE ProjID IN (
 );
 
 -- 8. Open new department "Sales" at "North Block", shift "B.P.Nag" as HOD, and add two personnel + dependents.
--- Error note: Phone numbers '93398250013' / '93398250014' are 11 digits; if PhoneNo is CHAR(10)/VARCHAR(10), MySQL raises "Data too long".
+-- Note: 93398250013 and 93398250014 are 11 digits, which fits VARCHAR(15) in our schema.
 INSERT INTO DEPARTMENT (DeptID, DeptName, Location, HOD)
 VALUES ('D05', 'Sales', 'North Block', 'E006');
 

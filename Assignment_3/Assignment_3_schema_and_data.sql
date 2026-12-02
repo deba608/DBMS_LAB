@@ -1,18 +1,15 @@
--- Assignment 3 - Schema and Data (MySQL 8.x syntax)
+-- Assignment 3 - Schema and Sample Data
+-- Note: Run "USE your_database;" first if you have not selected a database yet.
 
-CREATE DATABASE IF NOT EXISTS assignment3_db
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
-
-USE assignment3_db;
-
+-- Create DEPARTMENT table first because EMPLOYEE and PROJECT reference DeptID
 CREATE TABLE DEPARTMENT (
   DeptID   VARCHAR(5)  PRIMARY KEY,
   DeptName VARCHAR(20) NOT NULL,
   Location VARCHAR(20),
   HOD      VARCHAR(5)
-) ENGINE=InnoDB;
+);
 
+-- Create EMPLOYEE table (DeptID matches DEPARTMENT.DeptID type VARCHAR(5))
 CREATE TABLE EMPLOYEE (
   EmpID          VARCHAR(5)    PRIMARY KEY,
   EName          VARCHAR(30)   NOT NULL,
@@ -22,9 +19,10 @@ CREATE TABLE EMPLOYEE (
   GradePay       DECIMAL(10,2),
   Specialization VARCHAR(25),
   PhoneNo        VARCHAR(15),
-  CONSTRAINT fk_emp_dept FOREIGN KEY (DeptID) REFERENCES DEPARTMENT(DeptID)
-) ENGINE=InnoDB;
+  FOREIGN KEY (DeptID) REFERENCES DEPARTMENT(DeptID)
+);
 
+-- Create PROJECT table (PrinInvstID matches EMPLOYEE.EmpID, DeptID matches DEPARTMENT.DeptID)
 CREATE TABLE PROJECT (
   ProjID        VARCHAR(5)    PRIMARY KEY,
   ProjName      VARCHAR(20)   NOT NULL,
@@ -34,19 +32,21 @@ CREATE TABLE PROJECT (
   CostOfProj    DECIMAL(12,2),
   DateOfStart   DATE,
   Status        VARCHAR(15),
-  CONSTRAINT fk_proj_pi   FOREIGN KEY (PrinInvstID) REFERENCES EMPLOYEE(EmpID),
-  CONSTRAINT fk_proj_dept FOREIGN KEY (DeptID)      REFERENCES DEPARTMENT(DeptID)
-) ENGINE=InnoDB;
+  FOREIGN KEY (PrinInvstID) REFERENCES EMPLOYEE(EmpID),
+  FOREIGN KEY (DeptID)      REFERENCES DEPARTMENT(DeptID)
+);
 
+-- Create EMPLOYEE_PROJECT junction table with composite Primary Key (EmpID, ProjID)
 CREATE TABLE EMPLOYEE_PROJECT (
   EmpID      VARCHAR(5),
   ProjID     VARCHAR(5),
   DateOfJoin DATE,
   PRIMARY KEY (EmpID, ProjID),
-  CONSTRAINT fk_ep_emp  FOREIGN KEY (EmpID)  REFERENCES EMPLOYEE(EmpID),
-  CONSTRAINT fk_ep_proj FOREIGN KEY (ProjID) REFERENCES PROJECT(ProjID)
-) ENGINE=InnoDB;
+  FOREIGN KEY (EmpID)  REFERENCES EMPLOYEE(EmpID),
+  FOREIGN KEY (ProjID) REFERENCES PROJECT(ProjID)
+);
 
+-- Create DEPENDENT table with composite Primary Key (DepID, EmpID)
 CREATE TABLE DEPENDENT (
   DepID    VARCHAR(10),
   EmpID    VARCHAR(5),
@@ -54,15 +54,17 @@ CREATE TABLE DEPENDENT (
   Relation VARCHAR(15),
   PhoneNo  VARCHAR(15),
   PRIMARY KEY (DepID, EmpID),
-  CONSTRAINT fk_dep_emp FOREIGN KEY (EmpID) REFERENCES EMPLOYEE(EmpID)
-) ENGINE=InnoDB;
+  FOREIGN KEY (EmpID) REFERENCES EMPLOYEE(EmpID)
+);
 
+-- Insert sample departments
 INSERT INTO DEPARTMENT (DeptID, DeptName, Location, HOD) VALUES
   ('D01', 'Production-I',   'East Block', 'E001'),
   ('D02', 'Design',         'West Block', 'E005'),
   ('D03', 'Production-II',  'SE Block',   'E006'),
   ('D04', 'Production-III', 'NE-Block',   'E010');
 
+-- Insert sample employees (NULL used for A. Nanda who has no boss)
 INSERT INTO EMPLOYEE (EmpID, EName, BossID, DeptID, Basic, GradePay, Specialization, PhoneNo) VALUES
   ('E001', 'R. K Pati',     'E004', 'D01', 27000, 2000, 'Sr. Manager',     '9338250001'),
   ('E002', 'D. K. Mallick', 'E001', 'D01', 12000, 1000, 'Ex. Officer',     '9338250002'),
@@ -77,6 +79,7 @@ INSERT INTO EMPLOYEE (EmpID, EName, BossID, DeptID, Basic, GradePay, Specializat
   ('E011', 'S.J. Kumar',    'E010', 'D04', 17000, 1200, 'Ex. Officer',     '9338250011'),
   ('E012', 'K.K Till',      'E006', 'D03', 11000,  800, 'Finance Offcr.',  '9338250012');
 
+-- Insert sample projects
 INSERT INTO PROJECT (ProjID, ProjName, FundingAgency, PrinInvstID, DeptID, CostOfProj, DateOfStart, Status) VALUES
   ('P001', 'Project 1', 'AM Steels',     'E001', 'D01',  650000, '2009-06-13', 'Running'),
   ('P002', 'Project 2', 'KP Production', 'E005', 'D02', 1040000, '2009-01-15', 'Running'),
@@ -85,6 +88,7 @@ INSERT INTO PROJECT (ProjID, ProjName, FundingAgency, PrinInvstID, DeptID, CostO
   ('P005', 'Project 5', 'KP Traders',    'E010', 'D04', 2020000, '2012-10-10', 'Running'),
   ('P006', 'Project 6', 'RP Traders',    'E005', 'D02', 1840000, NULL,         'Proposed');
 
+-- Insert employee-project assignments
 INSERT INTO EMPLOYEE_PROJECT (EmpID, ProjID, DateOfJoin) VALUES
   ('E001', 'P001', '2009-06-13'),
   ('E002', 'P001', '2009-06-13'),
@@ -107,6 +111,7 @@ INSERT INTO EMPLOYEE_PROJECT (EmpID, ProjID, DateOfJoin) VALUES
   ('E009', 'P005', '2012-08-20'),
   ('E008', 'P005', '2012-09-10');
 
+-- Insert dependents
 INSERT INTO DEPENDENT (DepID, EmpID, DepName, Relation, PhoneNo) VALUES
   ('DEP01', 'E001', 'S. Saha',      'WIFE',   '9861303628'),
   ('DEP02', 'E001', 'R. K Pati',    'FATHER', '9861313628'),

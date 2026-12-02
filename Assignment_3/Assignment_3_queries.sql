@@ -1,6 +1,5 @@
--- Assignment 3 - Queries (MySQL 8.x syntax)
-
-USE assignment3_db;
+-- Assignment 3 - Queries
+-- Prerequisite: Run Assignment_3_schema_and_data.sql first.
 
 -- 1. List all employees' name, their salary, phone numbers who are working in Production-I ordered by basic salary.
 SELECT e.EName, e.Basic, (e.Basic + e.GradePay) AS TotalSalary, e.PhoneNo
@@ -15,12 +14,14 @@ FROM EMPLOYEE
 WHERE BossID IS NULL OR BossID = '---';
 
 -- 3. Display Project name and no. of employees working under it.
+-- LEFT JOIN ensures projects with 0 employees are still shown.
 SELECT p.ProjName, COUNT(ep.EmpID) AS NoOfEmployees
 FROM PROJECT p
 LEFT JOIN EMPLOYEE_PROJECT ep ON p.ProjID = ep.ProjID
 GROUP BY p.ProjID, p.ProjName;
 
 -- 4. Display the Employee name and no. of employees working under them.
+-- Self-join matches each manager (b) with their subordinates (e).
 SELECT b.EName AS ManagerName, COUNT(e.EmpID) AS SubordinatesCount
 FROM EMPLOYEE b
 JOIN EMPLOYEE e ON b.EmpID = e.BossID
@@ -39,7 +40,7 @@ FROM EMPLOYEE
 WHERE EmpID NOT IN (SELECT DISTINCT EmpID FROM DEPENDENT);
 
 -- 7. List the department names and sum of cost of all projects running under it.
-SELECT d.DeptName, COALESCE(SUM(p.CostOfProj), 0) AS TotalRunningCost
+SELECT d.DeptName, SUM(p.CostOfProj) AS TotalRunningCost
 FROM DEPARTMENT d
 LEFT JOIN PROJECT p ON d.DeptID = p.DeptID AND p.Status = 'Running'
 GROUP BY d.DeptID, d.DeptName;
@@ -116,6 +117,8 @@ SET Location = 'South Block'
 WHERE DeptID = (SELECT DeptID FROM EMPLOYEE WHERE EName = 'P.K. Patra');
 
 -- 20. Add 200 extra to all 'Jr. Manager' who work in a department whose HOD is 'B.P. Nag'.
+-- Note: MySQL does not allow updating EMPLOYEE while selecting from EMPLOYEE in a WHERE subquery.
+-- Using a JOIN is the simplest standard MySQL way to update based on another row in EMPLOYEE.
 UPDATE EMPLOYEE e
 JOIN DEPARTMENT d ON e.DeptID = d.DeptID
 JOIN EMPLOYEE h ON d.HOD = h.EmpID

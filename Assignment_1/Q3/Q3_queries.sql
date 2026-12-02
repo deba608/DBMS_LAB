@@ -1,7 +1,4 @@
--- Assignment 1 - Q3: Exercise on retrieving record from table
--- Prerequisite: Run Q1_create_tables.sql and Q2_insert_data.sql first.
-
-USE assignment1_db;
+-- Assignment 1 - Q3: Exercise on retrieving records from tables
 
 -- a) Find out the names of all the clients.
 SELECT Name
@@ -20,17 +17,17 @@ SELECT Product_no, Description, Unit_measure, Sell_price
 FROM Product_Master;
 
 -- e) List all the clients who are located in SBP.
--- NOTE: Client_Master stores 'Sambalpur' (not 'SBP'), so WHERE City = 'SBP' returns 0 rows.
+-- Note: The table stores 'Sambalpur', so WHERE City = 'SBP' returns 0 rows.
 SELECT *
 FROM Client_Master
 WHERE City = 'SBP';
 
--- Corrected query matching the stored data ('Sambalpur'):
+-- Alternative matching the actual stored city name:
 SELECT *
 FROM Client_Master
 WHERE City = 'Sambalpur';
 
--- f) Find the names of salesmen who have a salary equals or more than Rs.3000.
+-- f) Find the names of salesmen who have a salary equal to or more than Rs.3000.
 SELECT Sales_man_name
 FROM Salesman_Master
 WHERE Sal_amt >= 3000;
