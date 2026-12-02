@@ -1,15 +1,19 @@
 Assignment 1 - Q3: Guide & Expected Output
 ==========================================
 
-How to Run (Copy-Paste in Linux / WSL Terminal):
------------------------------------------------
+How to Run (Copy-Paste in Linux / WSL Terminal from repo root):
+----------------------------------------------------------------
 (Run Q1 and Q2 first if not already done.)
 
-Step 1 - Open MySQL:
+Step 1 - Go to repo folder and open MySQL:
+cd DBMS
 sudo mysql
 
-Step 2 - Paste inside mysql>:
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
+Step 2 - Select your database and paste inside mysql>:
+USE <your_database>;
+SOURCE Assignment_1/Q3/Q3_queries.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
 EXIT;
 
 Expected Output (Question-wise):

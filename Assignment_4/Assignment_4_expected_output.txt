@@ -8,17 +8,22 @@ Assignment 4 intentionally includes DDL statements that produce constraint error
 Use the --force (-f) flag if running the whole file at once, OR paste statements
 one-by-one inside mysql> to inspect each message.
 
-Option A - Run entire file with --force (Copy-Paste in Linux / WSL Terminal):
------------------------------------------------------------------------------
-sudo mysql -f -t < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql
+Option A - Run entire file with --force (from repo root):
+----------------------------------------------------------
+cd DBMS
+sudo mysql -f -t <your_database> < Assignment_4/Assignment_4_ddl.sql
 
-Option B - Interactive in mysql> (Copy-Paste in Linux / WSL Terminal):
-----------------------------------------------------------------------
-Step 1 - Open MySQL:
+Option B - Interactive in mysql> (from repo root):
+--------------------------------------------------
+Step 1 - Go to repo folder and open MySQL:
+cd DBMS
 sudo mysql
 
-Step 2 - Paste inside mysql>:
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql;
+Step 2 - Select your database and paste inside mysql>:
+USE <your_database>;
+SOURCE Assignment_4/Assignment_4_ddl.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql;
 EXIT;
 
 Expected Behavior & Error Analysis:

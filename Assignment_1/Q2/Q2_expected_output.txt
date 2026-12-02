@@ -7,16 +7,19 @@ Question:
     B) Data for PRODUCT_MASTER table
     C) Data for SALESMAN_MASTER table
 
-How to Run (Copy-Paste in Linux / WSL Terminal):
------------------------------------------------
+How to Run (Copy-Paste in Linux / WSL Terminal from repo root):
+----------------------------------------------------------------
 (Run Q1 first if not already done.)
 
-Step 1 - Open MySQL:
+Step 1 - Go to repo folder and open MySQL:
+cd DBMS
 sudo mysql
 
-Step 2 - Paste inside mysql>:
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql;
-USE assignment1_db;
+Step 2 - Select your database and paste inside mysql>:
+USE <your_database>;
+SOURCE Assignment_1/Q2/Q2_insert_data.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql;
 SELECT COUNT(*) AS clients  FROM Client_Master;
 SELECT COUNT(*) AS products FROM Product_Master;
 SELECT COUNT(*) AS salesmen FROM Salesman_Master;

@@ -108,33 +108,50 @@ SELECT VERSION();
 
 ## Quick Start
 
-Start MySQL and open the client:
+1. Clone the repository into your Linux/WSL home directory (recommended) and enter it:
+
+```bash
+git clone https://github.com/deba608/DBMS_LAB.git DBMS
+cd DBMS
+```
+
+> If you are on WSL and already have the folder on your Windows Desktop, run `cd /mnt/c/Users/<your-user>/Desktop/DBMS` instead.
+
+2. Start MySQL (if needed), open the client from the repository root, and select your database:
 
 ```bash
 sudo service mysql start
 sudo mysql
 ```
 
-Then load any assignment with `SOURCE`:
+> On a college Linux lab machine where you have a MySQL username/password, use `mysql -u <your-user> -p` instead of `sudo mysql`.
+
+3. Select your database inside `mysql>`, then load any assignment using a relative path with `SOURCE`:
 
 ```sql
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
+USE <your_database>;
+SOURCE Assignment_1/Q1/Q1_create_tables.sql;
 ```
 
-> Adjust `/mnt/c/Users/Dev/Desktop/DBMS/` if your repository is stored elsewhere.
+> Or pass the full path from anywhere (for example, on WSL):
+> ```sql
+> SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
+> ```
 
 ---
 
 ## Run by Assignment
+
+Make sure you launched `mysql` from the `DBMS` repository root and selected your database (`USE <your_database>;`).
 
 ### Assignment 1 — Tables, Inserts, Queries
 
 Run in this order:
 
 ```sql
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
+SOURCE Assignment_1/Q1/Q1_create_tables.sql;
+SOURCE Assignment_1/Q2/Q2_insert_data.sql;
+SOURCE Assignment_1/Q3/Q3_queries.sql;
 ```
 
 Expected rows:
@@ -145,61 +162,52 @@ Expected rows:
 | `Product_Master` | 9 |
 | `Salesman_Master` | 4 |
 
-See [Assignment 1 README](Assignment_1/README.md) for details.
+See [Assignment 1 Q1](Assignment_1/Q1/Q1_expected_output.txt), [Q2](Assignment_1/Q2/Q2_expected_output.txt), and [Q3](Assignment_1/Q3/Q3_expected_output.txt) for expected outputs.
 
 ### Assignment 2 — Hardware Store Queries
 
 ```sql
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_2/Assignment_2_queries.sql;
+SOURCE Assignment_2/Assignment_2_queries.sql;
 ```
 
 ### Assignment 3 — Employee–Project Database
 
 ```sql
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_schema_and_data.sql;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_queries.sql;
+SOURCE Assignment_3/Assignment_3_schema_and_data.sql;
+SOURCE Assignment_3/Assignment_3_queries.sql;
 ```
 
 ### Assignment 4 — DDL and Constraint Errors
 
-Assignment 4 intentionally triggers some errors for analysis. Run from bash with `-f` so MySQL prints each error and continues:
+Assignment 4 intentionally triggers some errors for analysis. Run from bash (inside the `DBMS` folder) with `-f` so MySQL prints each error and continues:
 
 ```bash
-sudo mysql -f -t < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_4/Assignment_4_ddl.sql
+sudo mysql -f -t <your_database> < Assignment_4/Assignment_4_ddl.sql
 ```
 
-### Assignment 5 — DML on Assignment 3 Database
+### Assignment 5 — DML on Assignment 3 Tables
 
-Assignment 5 modifies `assignment3_db`. Reset it first for clean initial data:
-
-> **Warning:** the `DROP DATABASE` below deletes all current data in `assignment3_db`.
+Assignment 5 modifies the Assignment 3 tables. Drop and reload Assignment 3 tables first for clean initial data:
 
 ```sql
-DROP DATABASE IF EXISTS assignment3_db;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_schema_and_data.sql;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_5/Assignment_5_dml.sql;
+DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
+SOURCE Assignment_3/Assignment_3_schema_and_data.sql;
+SOURCE Assignment_5/Assignment_5_dml.sql;
 ```
 
 ---
 
 ## Verification
 
-Check that a database exists:
+Check tables in your current database:
 
 ```sql
-SHOW DATABASES LIKE 'assignment1_db';
+SHOW TABLES;
 ```
 
-Check tables:
+Check Assignment 1 row counts:
 
 ```sql
-SHOW TABLES FROM assignment1_db;
-```
-
-Check row counts:
-
-```sql
-USE assignment1_db;
 SELECT COUNT(*) AS clients  FROM Client_Master;
 SELECT COUNT(*) AS products FROM Product_Master;
 SELECT COUNT(*) AS salesmen FROM Salesman_Master;
@@ -228,18 +236,22 @@ Important details:
 
 ---
 
-## Reset Databases
+## Reset Tables
 
-> **Warning:** these commands permanently delete all tables and data in the listed databases.
+> **Warning:** these commands permanently delete the listed tables and their data.
 
 ```sql
-DROP DATABASE IF EXISTS assignment1_db;
-DROP DATABASE IF EXISTS assignment2_db;
-DROP DATABASE IF EXISTS assignment3_db;
-DROP DATABASE IF EXISTS assignment4_db;
+-- Assignment 1
+DROP TABLE IF EXISTS Salesman_Master, Product_Master, Client_Master;
+
+-- Assignment 2
+DROP TABLE IF EXISTS Printer, Laptop, Pc, Product;
+
+-- Assignment 3 & 5
+DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
 ```
 
-`Assignment 5` uses `assignment3_db`; reset that database if you want to rerun Assignment 5 from clean data.
+`Assignment 5` uses the Assignment 3 tables; drop and reload them if you want to rerun Assignment 5 from clean data.
 
 ---
 

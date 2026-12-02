@@ -7,20 +7,25 @@ Assignment 5 uses assignment3_db from Assignment 3.
 If you already ran Assignment 3 queries (which modified D02 Location and Jr. Manager
 Basic), reset assignment3_db first so Assignment 5 starts from clean initial data.
 
-How to Run (Copy-Paste in Linux / WSL Terminal):
------------------------------------------------
-Step 1 - Open MySQL:
+How to Run (Copy-Paste in Linux / WSL Terminal from repo root):
+----------------------------------------------------------------
+Step 1 - Go to repo folder and open MySQL:
+cd DBMS
 sudo mysql
 
-Step 2 - Reset and load Assignment 3 data (paste inside mysql>):
-DROP DATABASE IF EXISTS assignment3_db;
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_schema_and_data.sql;
+Step 2 - Select your database, reset Assignment 3 tables, and reload data:
+USE <your_database>;
+DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
+SOURCE Assignment_3/Assignment_3_schema_and_data.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_3/Assignment_3_schema_and_data.sql;
 
 Step 3 - Run Assignment 5 DML script (paste inside mysql>):
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_5/Assignment_5_dml.sql;
+SOURCE Assignment_5/Assignment_5_dml.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_5/Assignment_5_dml.sql;
 
 Step 4 - Verify updated tables (paste inside mysql>):
-USE assignment3_db;
 SELECT * FROM DEPARTMENT;
 SELECT * FROM EMPLOYEE;
 SELECT * FROM PROJECT;

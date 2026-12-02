@@ -7,14 +7,17 @@ Question:
     2) Product_Master
     3) Salesman_Master
 
-How to Run (Copy-Paste in Linux / WSL Terminal):
------------------------------------------------
-Step 1 - Open MySQL:
+How to Run (Copy-Paste in Linux / WSL Terminal from repo root):
+----------------------------------------------------------------
+Step 1 - Go to repo folder and open MySQL:
+cd DBMS
 sudo mysql
 
-Step 2 - Paste inside mysql>:
-SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
-USE assignment1_db;
+Step 2 - Select your database and paste inside mysql>:
+USE <your_database>;
+SOURCE Assignment_1/Q1/Q1_create_tables.sql;
+-- Or using full path (example):
+-- SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
 SHOW TABLES;
 DESCRIBE Client_Master;
 DESCRIBE Product_Master;
