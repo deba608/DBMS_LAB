@@ -1,14 +1,6 @@
 -- Assignment_4 - Question 1
 USE assignment4_db;
 
--- 1. Create the database schema (DEPARTMENT first so EMPLOYEE can reference Dnumber).
--- Note: Matching types are used for all PK/FK pairs:
---   DEPARTMENT.Dnumber = DECIMAL(6,0) <-> EMPLOYEE.Dno, PROJECT.Dnum, DEPARTMENT_LOCATION.Dnumber
---   EMPLOYEE.SSN       = DECIMAL(8,0) <-> DEPENDENT.Essn, WORKS_ON.Essn
---   PROJECT.Pnumber    = DECIMAL(10,0)<-> WORKS_ON.Pno
--- Note: Older MySQL versions do not support DEFAULT (CURRENT_DATE) on DATE columns,
--- so Mgr_start_date is left as DATE and provided during INSERT.
-
 CREATE TABLE DEPARTMENT (
   Dnumber        DECIMAL(6,0) PRIMARY KEY,
   Dname          VARCHAR(15)  NOT NULL,
