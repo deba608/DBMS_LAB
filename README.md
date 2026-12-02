@@ -259,7 +259,7 @@ DROP DATABASE IF EXISTS assignment4_db;
 
 <div align="center">
 
-*By:** [Dev](https://github.com/deba608)
+**By:** [Dev](https://github.com/deba608)
 
 MySQL 8.x · DBMS Lab · Assignments 1–5
 
