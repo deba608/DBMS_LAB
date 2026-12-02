@@ -272,6 +272,6 @@ DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
 
 MySQL 8.x · DBMS Lab · Assignments 1–5
 
-<a href="https://github.com/deba608" style="text-decoration: none;">&lt;Dev/&gt;</a>
+[![&lt;Dev/&gt;](https://img.shields.io/badge/%3CDev%2F%3E-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/deba608)
 
 </div>
