@@ -83,18 +83,24 @@ ALTER TABLE DEPARTMENT_MANAGER
   ADD CONSTRAINT fk_dm_dept FOREIGN KEY (Dnumber) REFERENCES DEPARTMENT(Dnumber);
 
 -- 6. Change the size of SSN from 8 to 6 in EMPLOYEE.
--- Error note: Fails with ERROR 3780 (FK incompatibility) because DEPENDENT.Essn and WORKS_ON.Essn reference SSN as DECIMAL(8,0).
+-- Expected error on MySQL 8.4: ERROR 1833 (HY000) - Cannot change column 'SSN':
+-- used in a foreign key constraint 'fk_wo_emp' of table 'WORKS_ON'.
+-- DEPENDENT.Essn also references SSN. Drop both FKs first if this must succeed.
 ALTER TABLE EMPLOYEE MODIFY COLUMN SSN DECIMAL(6,0);
 
 -- 7. Change the size of Dnumber from 6 to 7.
--- Error note: Fails with ERROR 3780 because EMPLOYEE.Dno, PROJECT.Dnum, and DEPARTMENT_MANAGER.Dnumber reference Dnumber as DECIMAL(6,0).
+-- Expected error on MySQL 8.4: ERROR 1833 (HY000) - Cannot change column 'Dnumber':
+-- used in a foreign key constraint 'fk_proj_dept' of table 'PROJECT'.
+-- EMPLOYEE.Dno and DEPARTMENT_MANAGER.Dnumber also reference it.
 ALTER TABLE DEPARTMENT MODIFY COLUMN Dnumber DECIMAL(7,0);
 
 -- 8. Remove the Foreign Key constraint on Dnumber of DEPARTMENT_MANAGER.
 ALTER TABLE DEPARTMENT_MANAGER DROP FOREIGN KEY fk_dm_dept;
 
 -- 9. Remove the primary key of DEPARTMENT table.
--- Error note: Fails while EMPLOYEE.Dno or PROJECT.Dnum still reference DEPARTMENT.Dnumber.
+-- Expected error on MySQL 8.4: ERROR 1553 (HY000) - Cannot drop index 'PRIMARY':
+-- needed in a foreign key constraint.
+-- Fails while EMPLOYEE.Dno or PROJECT.Dnum still reference DEPARTMENT.Dnumber.
 ALTER TABLE DEPARTMENT DROP PRIMARY KEY;
 
 -- 10. Insert any record into DEPARTMENT and EMPLOYEE.

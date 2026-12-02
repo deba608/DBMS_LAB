@@ -30,13 +30,17 @@ Expected Behavior & Error Analysis:
   Q4  : Adds Mobile_number DECIMAL(10,0) NOT NULL to EMPLOYEE.
         (Succeeds on empty table; fails if rows already exist without DEFAULT.)
   Q5  : Creates DEPARTMENT_MANAGER, renames Name -> Mgr_Name, adds NOT NULL & FK.
-  Q6  : ERROR 3780 (HY000) - Cannot change EMPLOYEE.SSN from DECIMAL(8,0) to
-        DECIMAL(6,0) because DEPENDENT.Essn and WORKS_ON.Essn reference it.
-  Q7  : ERROR 3780 (HY000) - Cannot change DEPARTMENT.Dnumber from DECIMAL(6,0)
-        to DECIMAL(7,0) because EMPLOYEE.Dno, PROJECT.Dnum, and
-        DEPARTMENT_MANAGER.Dnumber reference it.
+  Q6  : ERROR 1833 (HY000) - Cannot change column 'SSN': used in a foreign key
+        constraint 'fk_wo_emp' of table 'WORKS_ON'. DEPENDENT.Essn also
+        references SSN.
+  Q7  : ERROR 1833 (HY000) - Cannot change column 'Dnumber': used in a foreign
+        key constraint 'fk_proj_dept' of table 'PROJECT'. EMPLOYEE.Dno and
+        DEPARTMENT_MANAGER.Dnumber also reference it.
   Q8  : Drops FK fk_dm_dept from DEPARTMENT_MANAGER.
-  Q9  : ERROR 1553 (HY000) - Cannot drop PRIMARY KEY of DEPARTMENT while
-        EMPLOYEE.Dno and PROJECT.Dnum still reference it.
+  Q9  : ERROR 1553 (HY000) - Cannot drop index 'PRIMARY': needed in a foreign
+        key constraint. EMPLOYEE.Dno and PROJECT.Dnum still reference it.
+
+  Note: error numbers above were observed on MySQL 8.4.13. Older MySQL 8.0
+  releases may report 1832 instead of 1833 for the same FK type change.
   Q10 : Inserts 1 row into DEPARTMENT and 1 row into EMPLOYEE.
   Q11 : Drops assignment4_db.

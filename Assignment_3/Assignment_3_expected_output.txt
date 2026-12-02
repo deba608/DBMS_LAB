@@ -35,7 +35,7 @@ Key Expected Results (Step 4):
   Q2  : A. Nanda
   Q5  : A. Bag (2), B.P. Nag (2)
   Q6  : D. K. Mallick, A. Bag, S.K. Souri, R.K. Jadon, K.K Till
-  Q10 : K.K Till
+  Q10 : A. Nanda, K.K Till
   Q13 : S.K. Souri, B.P. Nag
   Q14 : A. Bag, D.J. Das
   Q15 : D. K. Mallick (D01), S.K. Souri (D01), D.J. Das (D02)
