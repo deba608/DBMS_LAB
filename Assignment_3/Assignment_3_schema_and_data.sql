@@ -1,5 +1,7 @@
 -- Assignment 3 - Schema and Sample Data
--- Note: Run "USE your_database;" first if you have not selected a database yet.
+
+CREATE DATABASE IF NOT EXISTS assignment3_db;
+USE assignment3_db;
 
 -- Create DEPARTMENT table first because EMPLOYEE and PROJECT reference DeptID
 CREATE TABLE DEPARTMENT (

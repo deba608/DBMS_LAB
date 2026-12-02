@@ -1,6 +1,8 @@
 -- Assignment 2: Basic SQL Queries
 -- Schema: Product, Pc, Laptop, Printer
--- Note: Run "USE your_database;" first if you have not selected a database yet.
+
+CREATE DATABASE IF NOT EXISTS assignment2_db;
+USE assignment2_db;
 
 -- Create tables with matching Primary Key (model) and Foreign Key (model) types
 CREATE TABLE Product (

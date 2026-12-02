@@ -1,5 +1,7 @@
 -- Assignment 1 - Q3: Exercise on retrieving records from tables
 
+USE assignment1_db;
+
 -- a) Find out the names of all the clients.
 SELECT Name
 FROM Client_Master;

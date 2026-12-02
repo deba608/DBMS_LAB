@@ -1,6 +1,8 @@
 -- Assignment 3 - Queries
 -- Prerequisite: Run Assignment_3_schema_and_data.sql first.
 
+USE assignment3_db;
+
 -- 1. List all employees' name, their salary, phone numbers who are working in Production-I ordered by basic salary.
 SELECT e.EName, e.Basic, (e.Basic + e.GradePay) AS TotalSalary, e.PhoneNo
 FROM EMPLOYEE e

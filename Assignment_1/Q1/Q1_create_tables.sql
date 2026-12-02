@@ -1,6 +1,8 @@
 -- Assignment 1 - Q1
 -- Question: Create the tables Client_Master, Product_Master, and Salesman_Master.
--- Note: Run "USE your_database;" first if you have not selected a database yet.
+
+CREATE DATABASE IF NOT EXISTS assignment1_db;
+USE assignment1_db;
 
 -- Create Client_Master table with Client_no as Primary Key
 CREATE TABLE Client_Master (

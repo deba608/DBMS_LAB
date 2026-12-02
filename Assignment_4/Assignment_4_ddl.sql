@@ -1,5 +1,7 @@
 -- Assignment 4 - Basic DDL & Constraint Error Analysis
--- Note: Run "USE your_database;" first if you have not selected a database yet.
+
+CREATE DATABASE IF NOT EXISTS assignment4_db;
+USE assignment4_db;
 
 -- 1. Create the database schema (DEPARTMENT first so EMPLOYEE can reference Dnumber).
 -- Note: Matching types are used for all PK/FK pairs:

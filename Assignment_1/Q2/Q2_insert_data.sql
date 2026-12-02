@@ -1,6 +1,8 @@
 -- Assignment 1 - Q2
 -- Question: Insert the given data into Client_Master, Product_Master, and Salesman_Master.
 
+USE assignment1_db;
+
 -- Insert 6 client records into Client_Master
 INSERT INTO Client_Master (Client_no, Name, City, Pincode, State, Baldue)
 VALUES

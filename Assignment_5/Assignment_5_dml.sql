@@ -1,6 +1,8 @@
 -- Assignment 5 - Basic DML (INSERT, UPDATE, DELETE)
 -- Prerequisite: Run Assignment_3_schema_and_data.sql first.
 
+USE assignment3_db;
+
 -- 1. Change the boss of "R. K. Pati" from "A. Nanda" to "D.K. Mahallik" ('D. K. Mallick').
 -- Note: MySQL does not allow selecting directly from EMPLOYEE inside UPDATE EMPLOYEE.
 -- Wrapping the subquery in a temporary derived table (AS t) works in all MySQL versions.
