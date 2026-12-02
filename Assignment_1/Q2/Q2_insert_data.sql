@@ -35,3 +35,8 @@ VALUES
   ('S00002', 'Omkar',  '65',   'Burla',       'SBP',  '400001', 'Odisha', 3000.00, 200.00, 100.00, 'Good'),
   ('S00003', 'Raj',    'P-7',  'Ainthapali',  'SBP',  '400032', 'Odisha', 3000.00, 200.00, 100.00, 'Good'),
   ('S00004', 'Ashish', 'A/5',  'Sect.-2',     'RKL',  '400044', 'Odisha', 3500.00, 200.00, 150.00, 'Good');
+
+-- Show inserted records
+SELECT * FROM Client_Master;
+SELECT * FROM Product_Master;
+SELECT * FROM Salesman_Master;

@@ -6,3 +6,6 @@ UPDATE EMPLOYEE
 SET Basic    = Basic * 1.10,
     GradePay = GradePay * 1.30
 WHERE Specialization = 'Finance Offcr.';
+SELECT EmpID, EName, Specialization, Basic, GradePay
+FROM EMPLOYEE
+WHERE Specialization = 'Finance Offcr.';

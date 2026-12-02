@@ -5,3 +5,4 @@ USE assignment3_db;
 UPDATE EMPLOYEE
 SET Basic = Basic * 1.10
 WHERE DeptID = (SELECT DeptID FROM DEPARTMENT WHERE DeptName = 'Design');
+SELECT EmpID, EName, DeptID, Basic FROM EMPLOYEE WHERE DeptID = 'D02';

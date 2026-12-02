@@ -7,3 +7,4 @@ USE assignment3_db;
 UPDATE EMPLOYEE
 SET BossID = (SELECT EmpID FROM (SELECT EmpID FROM EMPLOYEE WHERE EName = 'D. K. Mallick') AS t)
 WHERE EName = 'R. K Pati';
+SELECT EmpID, EName, BossID FROM EMPLOYEE WHERE EName = 'R. K Pati';

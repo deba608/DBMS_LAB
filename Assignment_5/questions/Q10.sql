@@ -9,3 +9,5 @@ WHERE Specialization LIKE '%Manager%';
 UPDATE EMPLOYEE
 SET Basic = Basic * 0.98
 WHERE Specialization LIKE '%Officer%' OR Specialization LIKE '%Offcr.%';
+
+SELECT EmpID, EName, Specialization, Basic FROM EMPLOYEE;

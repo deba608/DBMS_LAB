@@ -10,3 +10,7 @@ WHERE EmpID IN (
   JOIN PROJECT p ON ep.ProjID = p.ProjID
   WHERE p.ProjName = 'Project 1'
 );
+SELECT e.EmpID, e.EName, e.Basic
+FROM EMPLOYEE e
+JOIN EMPLOYEE_PROJECT ep ON e.EmpID = ep.EmpID
+WHERE ep.ProjID = 'P001';

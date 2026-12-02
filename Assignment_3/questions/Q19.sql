@@ -5,3 +5,4 @@ USE assignment3_db;
 UPDATE DEPARTMENT
 SET Location = 'South Block'
 WHERE DeptID = (SELECT DeptID FROM EMPLOYEE WHERE EName = 'P.K. Patra');
+SELECT * FROM DEPARTMENT;

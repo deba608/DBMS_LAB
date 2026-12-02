@@ -45,3 +45,9 @@ CREATE TABLE Salesman_Master (
   Remarks        VARCHAR(60),
   PRIMARY KEY (Sales_man_no)
 );
+
+-- Show created tables and their structures
+SHOW TABLES;
+DESCRIBE Client_Master;
+DESCRIBE Product_Master;
+DESCRIBE Salesman_Master;

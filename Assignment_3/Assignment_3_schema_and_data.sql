@@ -128,3 +128,11 @@ INSERT INTO DEPENDENT (DepID, EmpID, DepName, Relation, PhoneNo) VALUES
   ('DEP01', 'E011', 'S. Naik',      'WIFE',   '9977883669'),
   ('DEP02', 'E011', 'P. Naik',      'MOTHER', NULL),
   ('DEP03', 'E011', 'R.Naik',       'SON',    NULL);
+
+-- Show created tables and row counts
+SHOW TABLES;
+SELECT COUNT(*) AS departments FROM DEPARTMENT;
+SELECT COUNT(*) AS employees   FROM EMPLOYEE;
+SELECT COUNT(*) AS projects    FROM PROJECT;
+SELECT COUNT(*) AS emp_proj    FROM EMPLOYEE_PROJECT;
+SELECT COUNT(*) AS dependents  FROM DEPENDENT;

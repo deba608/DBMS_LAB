@@ -10,3 +10,4 @@ JOIN EMPLOYEE h ON d.HOD = h.EmpID
 SET e.Basic = e.Basic + 200
 WHERE e.Specialization = 'Jr. Manager'
   AND h.EName = 'B.P. Nag';
+SELECT EmpID, EName, Specialization, Basic FROM EMPLOYEE WHERE Specialization = 'Jr. Manager';

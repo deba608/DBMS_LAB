@@ -5,3 +5,4 @@ USE assignment3_db;
 UPDATE EMPLOYEE
 SET Basic = Basic * 1.15
 WHERE BossID IS NULL OR BossID = '---';
+SELECT EmpID, EName, BossID, Basic FROM EMPLOYEE WHERE BossID IS NULL OR BossID = '---';

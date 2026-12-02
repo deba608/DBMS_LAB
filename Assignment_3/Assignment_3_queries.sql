@@ -117,6 +117,7 @@ LEFT JOIN DEPENDENT d
 UPDATE DEPARTMENT
 SET Location = 'South Block'
 WHERE DeptID = (SELECT DeptID FROM EMPLOYEE WHERE EName = 'P.K. Patra');
+SELECT * FROM DEPARTMENT;
 
 -- 20. Add 200 extra to all 'Jr. Manager' who work in a department whose HOD is 'B.P. Nag'.
 -- Note: MySQL does not allow updating EMPLOYEE while selecting from EMPLOYEE in a WHERE subquery.
@@ -127,3 +128,4 @@ JOIN EMPLOYEE h ON d.HOD = h.EmpID
 SET e.Basic = e.Basic + 200
 WHERE e.Specialization = 'Jr. Manager'
   AND h.EName = 'B.P. Nag';
+SELECT EmpID, EName, Specialization, Basic FROM EMPLOYEE WHERE Specialization = 'Jr. Manager';

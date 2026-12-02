@@ -39,6 +39,8 @@ CREATE TABLE Printer (
   FOREIGN KEY (model) REFERENCES Product(model)
 );
 
+SHOW TABLES;
+
 -- 1. Find the model number, speed and hard disk size for all PCs whose price is under 12000.
 SELECT model, speed, hd
 FROM Pc
