@@ -25,7 +25,7 @@ Clean SQL, expected outputs, and copy-paste terminal commands.
 - [Run by Assignment](#run-by-assignment)
 - [Verification](#verification)
 - [MySQL Notes](#mysql-notes)
-- [Reset Databases](#reset-databases)
+- [Reset Tables](#reset-tables)
 - [Troubleshooting](#troubleshooting)
 
 ---
@@ -52,7 +52,6 @@ The original assignment sheet uses Oracle types. All solutions are converted to 
 DBMS/
 ├── README.md
 ├── Assignment_1/
-│   ├── README.md
 │   ├── Q1/
 │   │   ├── Q1_create_tables.sql
 │   │   └── Q1_expected_output.txt
@@ -81,13 +80,13 @@ DBMS/
 
 ## Assignments
 
-| # | Focus | Database | SQL | Expected Output |
-| :---: | :--- | :--- | :--- | :--- |
-| **1** | Table creation, inserts, basic `SELECT` | `assignment1_db` | [Q1](Assignment_1/Q1/Q1_create_tables.sql) · [Q2](Assignment_1/Q2/Q2_insert_data.sql) · [Q3](Assignment_1/Q3/Q3_queries.sql) | [Q1](Assignment_1/Q1/Q1_expected_output.txt) · [Q2](Assignment_1/Q2/Q2_expected_output.txt) · [Q3](Assignment_1/Q3/Q3_expected_output.txt) |
-| **2** | Hardware store queries, joins, aggregates | `assignment2_db` | [Queries](Assignment_2/Assignment_2_queries.sql) | [Output](Assignment_2/Assignment_2_expected_output.txt) |
-| **3** | Employee–project relational queries and updates | `assignment3_db` | [Schema & Data](Assignment_3/Assignment_3_schema_and_data.sql) · [Queries](Assignment_3/Assignment_3_queries.sql) | [Output](Assignment_3/Assignment_3_expected_output.txt) |
-| **4** | DDL: `ALTER`, `DROP`, CTAS, constraint errors | `assignment4_db` | [DDL](Assignment_4/Assignment_4_ddl.sql) | [Output](Assignment_4/Assignment_4_expected_output.txt) |
-| **5** | DML: `INSERT`, `UPDATE`, `DELETE` | `assignment3_db` | [DML](Assignment_5/Assignment_5_dml.sql) | [Output](Assignment_5/Assignment_5_expected_output.txt) |
+| # | Focus | SQL | Expected Output |
+| :---: | :--- | :--- | :--- |
+| **1** | Table creation, inserts, basic `SELECT` | [Q1](Assignment_1/Q1/Q1_create_tables.sql) · [Q2](Assignment_1/Q2/Q2_insert_data.sql) · [Q3](Assignment_1/Q3/Q3_queries.sql) | [Q1](Assignment_1/Q1/Q1_expected_output.txt) · [Q2](Assignment_1/Q2/Q2_expected_output.txt) · [Q3](Assignment_1/Q3/Q3_expected_output.txt) |
+| **2** | Hardware store queries, joins, aggregates | [Queries](Assignment_2/Assignment_2_queries.sql) | [Output](Assignment_2/Assignment_2_expected_output.txt) |
+| **3** | Employee–project relational queries and updates | [Schema & Data](Assignment_3/Assignment_3_schema_and_data.sql) · [Queries](Assignment_3/Assignment_3_queries.sql) | [Output](Assignment_3/Assignment_3_expected_output.txt) |
+| **4** | DDL: `ALTER`, `DROP`, CTAS, constraint errors | [DDL](Assignment_4/Assignment_4_ddl.sql) | [Output](Assignment_4/Assignment_4_expected_output.txt) |
+| **5** | DML: `INSERT`, `UPDATE`, `DELETE` | [DML](Assignment_5/Assignment_5_dml.sql) | [Output](Assignment_5/Assignment_5_expected_output.txt) |
 
 ---
 
@@ -272,6 +271,6 @@ DROP TABLE IF EXISTS DEPENDENT, EMPLOYEE_PROJECT, PROJECT, EMPLOYEE, DEPARTMENT;
 <div align="center">
 
 MySQL 8.x · DBMS Lab · Assignments 1–5
-[<Dev/>](https://github.com/deba608)
+[&lt;Dev/&gt;](https://github.com/deba608)
 
 </div>
