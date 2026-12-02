@@ -122,14 +122,23 @@ cd DBMS
 
 > If you are on WSL and already have the folder on your Windows Desktop, run `cd /mnt/c/Users/<your-user>/Desktop/DBMS` instead.
 
-2. Start MySQL (if needed), open the client from the repository root, and select your database:
+2. Start MySQL (if needed) and open the client from the repository root:
 
 ```bash
 sudo service mysql start
 sudo mysql
 ```
 
-> On a college Linux lab machine where you have a MySQL username/password, use `mysql -u <your-user> -p` instead of `sudo mysql`.
+Or log in with a MySQL password:
+
+```bash
+mysql -u root -p
+```
+
+**Which login command to use:**
+- `sudo mysql` — **Ubuntu / WSL default** (`auth_socket` plugin; uses your Linux `sudo` permission, no MySQL password needed).
+- `mysql -u root -p` — **Password-protected `root`** (Windows, macOS, or Linux servers where `root` uses a MySQL password; prompts for password).
+- `mysql -u <your-user> -p` — **College Linux lab** (when your instructor gives you a personal MySQL username and password without `sudo`).
 
 3. Load any merged assignment or individual question file using `SOURCE` (each script creates/selects its `assignment*_db` automatically):
 
