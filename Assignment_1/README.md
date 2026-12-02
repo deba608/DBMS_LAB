@@ -1,70 +1,58 @@
 # DBMS Lab - Assignment 1
 
-MySQL 8.x solutions. Assignment PDF uses Oracle types; converted to MySQL.
+MySQL 8.x solutions for **Assignment 1** (`Client_Master`, `Product_Master`, `Salesman_Master`).
 
-## Folder layout
+---
+
+## 📁 Folder Layout
 
 ```text
-DBMS/
-└── Assignment_1/
-    ├── Q1/
-    │   └── Q1_create_tables.sql
-    ├── Q2/
-    │   └── Q2_insert_data.sql
-    ├── Q3/
-    │   └── Q3_queries.sql
-    └── README.md
+Assignment_1/
+├── README.md
+├── Q1/
+│   ├── Q1_create_tables.sql
+│   └── Q1_expected_output.txt
+├── Q2/
+│   ├── Q2_insert_data.sql
+│   └── Q2_expected_output.txt
+└── Q3/
+    ├── Q3_queries.sql
+    └── Q3_expected_output.txt
 ```
 
-## Run order
+---
 
-From WSL/Ubuntu:
+## 🚀 How to Run (Linux / WSL Terminal)
 
+Open MySQL:
 ```bash
-sudo mysql < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql
-sudo mysql < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql
-sudo mysql < /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql
+sudo mysql
 ```
 
-Or inside `mysql>`:
-
+Paste inside `mysql>`:
 ```sql
 SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q1/Q1_create_tables.sql;
 SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q2/Q2_insert_data.sql;
 SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
 ```
 
-## Expected row counts
+---
 
-```sql
-SELECT COUNT(*) AS clients   FROM Client_Master;    -- 6
-SELECT COUNT(*) AS products  FROM Product_Master;   -- 9
-SELECT COUNT(*) AS salesmen  FROM Salesman_Master;  -- 4
-```
+## 📊 Expected Row Counts
 
-## Type mapping
+| Table | Rows | Verify Query |
+| :--- | :---: | :--- |
+| `Client_Master` | `6` | `SELECT COUNT(*) FROM Client_Master;` |
+| `Product_Master` | `9` | `SELECT COUNT(*) FROM Product_Master;` |
+| `Salesman_Master` | `4` | `SELECT COUNT(*) FROM Salesman_Master;` |
 
-| Oracle | MySQL |
-|---|---|
-| `VARCHAR2(n)` | `VARCHAR(n)` |
-| `NUMBER(p,s)` | `DECIMAL(p,s)` |
-| `NUMBER(p)` | `INT` or `DECIMAL(p,0)` |
-| `SYSDATE` | `CURRENT_DATE` |
+---
 
-`INT(8)` does **not** limit to 8 digits. Width is display-only and deprecated in MySQL 8.0.19+.
+## 📝 Notes
 
-## Q3 note
-
-Q3(e) asks for clients in `SBP`. `Client_Master` stores `Sambalpur`, so `WHERE City = 'SBP'` returns empty. The corrected query uses `Sambalpur`.
-
-## Re-run warning
-
-Q1 uses `CREATE DATABASE IF NOT EXISTS`, but does not drop old tables. Re-running may fail with `ERROR 1050 (42S01): Table ... already exists`.
-
-Reset only if you accept deleting all Assignment 1 data:
-
-```sql
-DROP DATABASE assignment1_db;
-```
-
-Then run Q1, Q2, Q3 again.
+- **Q3(e):** `Client_Master` stores `Sambalpur` (not `SBP`), so `WHERE City = 'SBP'` returns an empty set; [Q3_queries.sql](Q3/Q3_queries.sql) includes both for reference.
+- **Re-running:** Q1 uses `CREATE TABLE IF NOT EXISTS` and Q2 uses `INSERT IGNORE INTO`, so re-running is safe.
+- **Reset database:**
+  ```sql
+  DROP DATABASE IF EXISTS assignment1_db;
+  ```
