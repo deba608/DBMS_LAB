@@ -51,7 +51,7 @@ SOURCE /mnt/c/Users/Dev/Desktop/DBMS/Assignment_1/Q3/Q3_queries.sql;
 ## 📝 Notes
 
 - **Q3(e):** `Client_Master` stores `Sambalpur` (not `SBP`), so `WHERE City = 'SBP'` returns an empty set; [Q3_queries.sql](Q3/Q3_queries.sql) includes both for reference.
-- **Re-running:** Q1 uses `CREATE TABLE IF NOT EXISTS` and Q2 uses `INSERT IGNORE INTO`, so re-running is safe.
+- **Re-running:** Q1 uses plain `CREATE TABLE` and Q2 uses plain `INSERT`, so re-running on an existing database fails with table-exists or duplicate-key errors. Drop `assignment1_db` first if you need a clean rerun.
 - **Reset database:**
   ```sql
   DROP DATABASE IF EXISTS assignment1_db;
